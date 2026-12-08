@@ -38,7 +38,7 @@
     "cta": "Book a trial session",
     "secondary": "See courses",
     "facts": [
-      "€19 trial session",
+      "{trial} trial session",
       "Shoes included",
       "No experience needed"
     ],
@@ -49,7 +49,7 @@
     "steps": [
       {
         "title": "Book a trial session",
-        "text": "Tuesday or Thursday at 6 pm, Saturday or Sunday at 11 am. €19, shoes and introduction included."
+        "text": "Tuesday or Thursday at 6 pm, Saturday or Sunday at 11 am. {trial}, shoes and introduction included."
       },
       {
         "title": "Pack comfortable clothes",
@@ -103,7 +103,7 @@
       },
       {
         "q": "What does it cost after the trial session?",
-        "a": "Single entry is €13, reduced €10.50. If you come more often, the 10 visits card or the monthly pass is cheaper."
+        "a": "Single entry is {single}, reduced {singleReduced}. If you come more often, the 10 visits card or the monthly pass is cheaper."
       },
       {
         "q": "Who gets the reduced price?",

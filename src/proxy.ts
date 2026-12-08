@@ -5,6 +5,6 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // Everything except files, Next.js internals and the English-only /system page.
-  matcher: ["/((?!api|_next|_vercel|system|.*\\..*).*)"],
+  // Everything except files, Next.js internals, the Payload admin and API, and the English-only /system page.
+  matcher: ["/((?!api|admin|_next|_vercel|system|.*\\..*).*)"],
 };

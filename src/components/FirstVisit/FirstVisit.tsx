@@ -1,6 +1,9 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Section } from "@/components/Section";
+import { getPrices } from "@/content/queries";
+import { toLocale } from "@/i18n/routing";
+import { fillPrices } from "@/lib/course-price";
 import { sections } from "@/lib/site";
 import photo from "@/assets/photos/group-at-wall.jpg";
 import styles from "./FirstVisit.module.scss";
@@ -9,7 +12,9 @@ type Step = { title: string; text: string };
 
 export async function FirstVisit() {
   const t = await getTranslations("firstVisit");
-  const steps = t.raw("steps") as Step[];
+  const locale = toLocale(await getLocale());
+  const prices = await getPrices();
+  const steps = (t.raw("steps") as Step[]).map((step) => ({ ...step, text: fillPrices(step.text, prices, locale) }));
 
   return (
     <Section id={sections.firstVisit} title={t("title")} tone="chalk" arc>

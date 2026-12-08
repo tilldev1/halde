@@ -1,14 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { prices } from "@/content/prices";
+import type { Price } from "@/content/prices";
+import { getPrices, priceAmount } from "@/content/queries";
 import { toLocale } from "@/i18n/routing";
 import { formatPrice } from "@/lib/format";
 import { PriceFinderForm, type FinderPrices } from "./PriceFinderForm";
-
-function amountOf(id: string, reduced = false): number {
-  const price = prices.find((item) => item.id === id);
-  if (!price) throw new Error(`Price "${id}" is missing in src/content/prices.ts`);
-  return reduced ? (price.reduced ?? price.amount) : price.amount;
-}
 
 // Passes the prices and the formatted texts to the small client form.
 export async function PriceFinder() {
@@ -16,6 +11,8 @@ export async function PriceFinder() {
   const t = await getTranslations("priceFinder");
   const tOptions = await getTranslations("priceFinder.frequencyOptions");
   const tResults = await getTranslations("priceFinder.results");
+  const prices = await getPrices();
+  const amountOf = (id: Price["id"], reduced = false) => priceAmount(prices, id, reduced);
 
   const finderPrices: FinderPrices = {
     trial: amountOf("trial"),

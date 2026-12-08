@@ -1,15 +1,17 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { LevelTag } from "@/components/LevelTag";
-import { getCourses } from "@/content/queries";
+import { getCourses, getPrices } from "@/content/queries";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { formatPrice, formatTime, formatWeekday } from "@/lib/format";
+import { coursePrice } from "@/lib/course-price";
+import { formatTime, formatWeekday } from "@/lib/format";
 import styles from "./CourseList.module.scss";
 
 // All courses as cards. Works without JavaScript; the schedule in step 4 builds on it.
 export async function CourseList() {
   const locale = toLocale(await getLocale());
   const t = await getTranslations("courses");
+  const prices = await getPrices();
 
   return (
     <ul className={styles.list}>
@@ -32,7 +34,7 @@ export async function CourseList() {
             {course.maxPeople ? `, ${t("maxPeople", { count: course.maxPeople })}` : null}
           </p>
           <p className={styles.price}>
-            {"amount" in course.price ? formatPrice(course.price.amount, locale) : t("included")}
+            {coursePrice(course, prices, locale) ?? t("included")}
           </p>
         </li>
       ))}
