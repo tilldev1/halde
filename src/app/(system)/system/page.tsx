@@ -37,7 +37,7 @@ export default function SystemPage() {
   const details = [...getGroup(groups, "line"), ...getGroup(groups, "motion"), ...getGroup(groups, "layout")];
 
   return (
-    <main className={styles.page} lang="en">
+    <main className={styles.page}>
       <header className={styles.intro}>
         <h1>The Halde design system</h1>
         <p>

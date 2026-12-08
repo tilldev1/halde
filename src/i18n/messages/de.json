@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Halde, Bouldern im Wedding",
+    "description": "Halde ist eine erfundene Boulderhalle im Wedding, gemacht für deinen ersten Besuch."
+  },
+  "header": {
+    "skipLink": "Zum Inhalt springen",
+    "home": "Halde, zur Startseite",
+    "menu": "Menü",
+    "navLabel": "Hauptmenü",
+    "cta": "Probestunde buchen"
+  },
+  "nav": {
+    "firstVisit": "Erster Besuch",
+    "courses": "Kurse",
+    "prices": "Preise",
+    "visit": "Anfahrt"
+  },
+  "languageSwitch": {
+    "label": "Sprache wählen",
+    "other": "English"
+  },
+  "footer": {
+    "navLabel": "Seiten",
+    "fiction": "Halde gibt es nicht. Die Halle, die Menschen, Preise und Zeiten sind erfunden. Ein Projekt von Till Gutsdorf.",
+    "legalLabel": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "projectLabel": "Über dieses Projekt",
+    "code": "Code auf GitHub",
+    "system": "Design System",
+    "designer": "GoodDesign"
+  },
+  "home": {
+    "title": "Bouldern im Wedding, auch zum ersten Mal",
+    "intro": "Hier entsteht die Website der Halde. Als Nächstes kommt die Startseite mit deinem ersten Besuch in drei Schritten."
+  }
+}

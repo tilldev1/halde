@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Halde, bouldering in Wedding",
+    "description": "Halde is a fictional bouldering gym in Berlin Wedding, made for your first visit."
+  },
+  "header": {
+    "skipLink": "Skip to content",
+    "home": "Halde, go to start page",
+    "menu": "Menu",
+    "navLabel": "Main menu",
+    "cta": "Book a trial session"
+  },
+  "nav": {
+    "firstVisit": "First visit",
+    "courses": "Courses",
+    "prices": "Prices",
+    "visit": "Getting here"
+  },
+  "languageSwitch": {
+    "label": "Choose language",
+    "other": "Deutsch"
+  },
+  "footer": {
+    "navLabel": "Pages",
+    "fiction": "Halde does not exist. The gym, the people, prices and times are invented. A project by Till Gutsdorf.",
+    "legalLabel": "Legal",
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "projectLabel": "About this project",
+    "code": "Code on GitHub",
+    "system": "Design system",
+    "designer": "GoodDesign"
+  },
+  "home": {
+    "title": "Bouldering in Wedding, even for the first time",
+    "intro": "The Halde website is being built here. Next up is the start page with your first visit in three steps."
+  }
+}

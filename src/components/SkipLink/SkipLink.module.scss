@@ -1,0 +1,17 @@
+.skipLink {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 10;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-petrol);
+  color: var(--color-chalk);
+  border-radius: var(--radius-round);
+  font-weight: 700;
+  translate: 0 calc(-100% - var(--space-6));
+
+  &:focus-visible {
+    translate: 0 0;
+    outline-color: var(--color-ink);
+  }
+}
