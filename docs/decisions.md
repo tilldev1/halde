@@ -62,3 +62,11 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **Photos are arches** (new `--radius-arch` token), a nod to the arcs between sections.
 - **FAQ and menu use `<details>`.** Native, accessible, no JavaScript.
 - **New tokens:** `--dot-color`, `--dot-size`, `--dot-gap`, `--radius-arch`, `--arc-height`.
+
+## Step 4: Course schedule
+
+- **The schedule is a tab pattern** (`role="tablist"`, arrow keys, Home and End, `aria-selected`, roving `tabIndex`).
+  Seven days are seven views of the same list, which is what tabs are for. The beginners filter is a toggle button with `aria-pressed`.
+- **Server prepares, client switches.** `Schedule` (server) builds the week with localized day names and times; `ScheduleView` (client) only holds the selected day and the filter.
+- **Progressive enhancement:** the first render, and every render without JavaScript, shows the whole week as a list. After hydration it turns into tabs and opens today.
+- **Short day names on small screens, full names from 60rem.** The full name is always in the accessible name.
