@@ -70,3 +70,11 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **Server prepares, client switches.** `Schedule` (server) builds the week with localized day names and times; `ScheduleView` (client) only holds the selected day and the filter.
 - **Progressive enhancement:** the first render, and every render without JavaScript, shows the whole week as a list. After hydration it turns into tabs and opens today.
 - **Short day names on small screens, full names from 60rem.** The full name is always in the accessible name.
+
+## Step 5: Price finder
+
+- **Three questions as radio groups in fieldsets** (how often, own shoes, reduced). Native radios, styled as pills, keyboard support from the browser.
+- **The logic is one pure function** (`recommend` in `PriceFinderForm.tsx`): answers in, recommendation out. The break-even visit for the monthly pass is calculated from the prices, not written down, so it stays right when prices change.
+- **The result is an `<output>` with `aria-live="polite"`**, so screen readers hear the new suggestion.
+- **Prices are formatted on the server** and passed as text. The client needs no number formatting rules.
+- **Without JavaScript the finder does not render**; the full price table below it covers everything.
