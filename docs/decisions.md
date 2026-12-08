@@ -116,3 +116,8 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **`cacheComponents` is off.** Payload does not support Cache Components yet. Pages are still prerendered with `generateStaticParams` and revalidated on edit, the classic Payload and Next.js setup.
 - **Secret:** `PAYLOAD_SECRET` when set, otherwise derived from `DATABASE_URL` (just as secret), so the Vercel and Neon integration needs no extra key.
 - **Tested locally against a Postgres-compatible database (PGlite):** migration runs, globals seed in both languages, changing the trial price to 21 € in the API updates the start page and the course page.
+
+## Step 10: Wrap-up
+
+- **The site is indexable now:** `robots.ts`, `sitemap.ts` with both languages as alternates, an Open Graph image per language. `/system`, `/admin` and `/api` stay out of the index.
+- **README, website text and plan updated** to the finished state.

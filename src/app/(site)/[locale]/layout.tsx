@@ -24,11 +24,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: siteUrl,
     title: t("title"),
     description: t("description"),
+    openGraph: {
+      siteName: "Halde",
+      locale: locale === "de" ? "de_DE" : "en_US",
+      type: "website",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: t("title") }],
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: { de: "/de", en: "/en", "x-default": "/de" },
     },
-    robots: { index: false, follow: false },
   };
 }
 
