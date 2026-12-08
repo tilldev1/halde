@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SkipLink } from "@/components/SkipLink";
@@ -37,11 +37,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("header");
+  // Client components get their texts as props. Only the language switch reads messages in the browser,
+  // so only its namespace is sent along instead of every text of the site.
+  const { languageSwitch } = await getMessages();
 
   return (
     <html lang={locale} className={fontVariables}>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={{ languageSwitch }}>
           <SkipLink target="content" label={t("skipLink")} />
           <Header />
           <main id="content" tabIndex={-1}>

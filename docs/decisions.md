@@ -95,3 +95,10 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **`/system` shows real components with their states**: ButtonLink, LevelTag, Hold sizes and Field (normal, error, optional), rendered from the same code as the site.
 - **New `Field` component** (label, control, error) with a `fieldA11y()` helper for `id`, `aria-invalid` and `aria-describedby`. The request form and `/system` both use it, so a field can only look and behave one way.
 - **`/system` sets the English locale in its own layout** (`setRequestLocale` plus `NextIntlClientProvider`). Its components link into the English site, and this keeps the page static.
+
+## Step 8: QA
+
+- **Only the language switch gets messages in the browser** (`NextIntlClientProvider messages={{ languageSwitch }}`). All other client components receive their texts as props from server components.
+- **`browserslist` targets browsers from 2023 on.** Fewer polyfills; every target supports the CSS used here (`color-mix`, `:has` is not used, `text-wrap` degrades gracefully).
+- **Body font uses `display: "optional"`, headline font `swap`.** A late body font would repaint the largest text block; headlines are short and worth the swap.
+- Full results in `docs/qa.md`.

@@ -10,7 +10,9 @@ const display = Bricolage_Grotesque({
 const text = Atkinson_Hyperlegible_Next({
   subsets: ["latin", "latin-ext"],
   variable: "--font-atkinson",
-  display: "swap",
+  // Body text: if the font is not there in time, keep the fallback instead of swapping later.
+  // Avoids a late repaint of the largest text block (LCP) on slow connections.
+  display: "optional",
 });
 
 export const fontVariables = `${display.variable} ${text.variable}`;
