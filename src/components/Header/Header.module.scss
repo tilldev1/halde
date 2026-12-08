@@ -80,3 +80,12 @@
 .cta {
   white-space: nowrap;
 }
+
+// Newer browsers keep closed <details> content in the layout. Take it out so it cannot widen the page.
+.mobileMenu:not([open]) .panel {
+  display: none;
+}
+
+.panel .cta {
+  white-space: normal;
+}
