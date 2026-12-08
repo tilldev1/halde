@@ -1,15 +1,36 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CourseList } from "@/components/CourseList";
+import { Faq } from "@/components/Faq";
+import { FirstVisit } from "@/components/FirstVisit";
+import { Hero } from "@/components/Hero";
+import { OpeningHours } from "@/components/OpeningHours";
+import { PriceTable } from "@/components/PriceTable";
+import { Quote } from "@/components/Quote";
+import { Section } from "@/components/Section";
+import { Visit } from "@/components/Visit";
 import { toLocale } from "@/i18n/routing";
-import styles from "./page.module.scss";
+import { sections } from "@/lib/site";
 
+// The start page follows the questions a first-timer asks, in that order.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(toLocale((await params).locale));
-  const t = await getTranslations("home");
+  const tCourses = await getTranslations("courses");
+  const tPrices = await getTranslations("prices");
 
   return (
-    <section className={styles.placeholder}>
-      <h1>{t("title")}</h1>
-      <p>{t("intro")}</p>
-    </section>
+    <>
+      <Hero />
+      <FirstVisit />
+      <Section id={sections.courses} title={tCourses("title")} intro={tCourses("intro")}>
+        <CourseList />
+      </Section>
+      <Section id={sections.prices} title={tPrices("title")} tone="chalk" arc>
+        <PriceTable labelledBy={`${sections.prices}-title`} />
+      </Section>
+      <Quote />
+      <OpeningHours />
+      <Visit />
+      <Faq />
+    </>
   );
 }

@@ -29,10 +29,85 @@
     "projectLabel": "About this project",
     "code": "Code on GitHub",
     "system": "Design system",
-    "designer": "GoodDesign"
+    "designer": "GoodDesign",
+    "photos": "Photos: Beta Boulders, Nathan Cima, Declan Sun and Iori Ikeda on Unsplash."
   },
-  "home": {
-    "title": "Bouldering in Wedding, even for the first time",
-    "intro": "The Halde website is being built here. Next up is the start page with your first visit in three steps."
+  "hero": {
+    "title": "First wall? Perfect.",
+    "lead": "Bouldering in Wedding, even if you have never stood at a wall. In the trial session a coach shows you everything, shoes included.",
+    "cta": "Book a trial session",
+    "secondary": "See courses",
+    "facts": [
+      "€19 trial session",
+      "Shoes included",
+      "No experience needed"
+    ],
+    "photoAlt": "Two people high-five in a bouldering gym while others sit next to them and laugh."
+  },
+  "firstVisit": {
+    "title": "Your first visit in three steps",
+    "steps": [
+      {
+        "title": "Book a trial session",
+        "text": "Tuesday or Thursday at 6 pm, Saturday or Sunday at 11 am. €19, shoes and introduction included."
+      },
+      {
+        "title": "Pack comfortable clothes",
+        "text": "Sportswear you can move in. Climbing shoes are for rent here."
+      },
+      {
+        "title": "Meet your coach at the wall",
+        "text": "90 minutes, 8 people at most. You get to know the mats, how to fall safely and your first routes."
+      }
+    ],
+    "photoAlt": "A small group stands in front of a colorful bouldering wall and talks."
+  },
+  "courses": {
+    "title": "Courses for every level",
+    "intro": "The color of a route tells you how hard it is. Our courses use the same colors.",
+    "sessions": "{count, plural, one {# session} other {# sessions}} of {minutes} minutes",
+    "maxPeople": "{count} people at most",
+    "included": "included with entry",
+    "when": "When"
+  },
+  "prices": {
+    "title": "Prices without fine print",
+    "item": "Offer",
+    "regular": "Price",
+    "reduced": "Reduced"
+  },
+  "quote": {
+    "title": "A voice from the gym",
+    "photoAlt": "Hands rubbing in chalk, the dust swirling in the air."
+  },
+  "hours": {
+    "title": "Open until 11 pm, on weekends until 10 pm",
+    "cafe": "In the café you sit right by the wall. There are lockers and rental shoes in every size.",
+    "photoAlt": "A wooden bench in front of a window with a view of the colorful bouldering wall.",
+    "time": "{from} to {to}"
+  },
+  "visit": {
+    "title": "How to find us"
+  },
+  "faq": {
+    "title": "Questions before your first time",
+    "items": [
+      {
+        "q": "Do I need experience or a lot of strength?",
+        "a": "No. The trial session is for people without experience. On the yellow routes it is mostly about technique and courage."
+      },
+      {
+        "q": "Can I come alone?",
+        "a": "Yes. The trial session has 8 people at most. On Wednesdays at 7 pm there is also the open beginners meetup."
+      },
+      {
+        "q": "What does it cost after the trial session?",
+        "a": "Single entry is €13, reduced €10.50. If you come more often, the 10 visits card or the monthly pass is cheaper."
+      },
+      {
+        "q": "Who gets the reduced price?",
+        "a": "Students, trainees and people in voluntary service."
+      }
+    ]
   }
 }

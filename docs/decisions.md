@@ -50,3 +50,15 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **SCSS can `@use "mixins"` from anywhere** (`sassOptions.loadPaths` in `next.config.ts`).
   No fragile relative paths like `../../styles`.
 - **Known warning:** Next.js has no fallback metrics for Atkinson Hyperlegible Next yet. We measure layout shift from fonts in the QA step and switch to `display: "optional"` if needed.
+
+## Step 3: Start page
+
+- **Content lives in typed files** (`src/content/*.ts`) with one field per language (`{ de, en }`).
+  Payload's localized fields return the same shape, so step 9 swaps the source, not the components.
+- **UI text lives in `messages/*.json`, facts live in `src/content`.** Prices, times and courses exist once; both languages and every section read them from there.
+- **Courses and prices render as plain HTML first** (cards and a table). The schedule and the price finder in steps 4 and 5 add interaction on top, so the page still works without JavaScript.
+- **Sections grow into each other with a CSS arc** (`Section` with `arc`). A half ellipse in the section's own color, no SVG, no image.
+- **The hole grid shows as a dot pattern in the hero** (`hole-grid` mixin, new `texture` tokens).
+- **Photos are arches** (new `--radius-arch` token), a nod to the arcs between sections.
+- **FAQ and menu use `<details>`.** Native, accessible, no JavaScript.
+- **New tokens:** `--dot-color`, `--dot-size`, `--dot-gap`, `--radius-arch`, `--arc-height`.

@@ -70,9 +70,9 @@ export default function SystemPage() {
           {levels.map((level) => (
             <li key={level.id} className={styles.level}>
               <Hold level={level.id} size="l" />
-              <h3>{level.name}</h3>
+              <h3>{level.name.en}</h3>
               <small>
-                {level.colorName}, <code>{level.colorToken}</code>
+                {level.colorName.en}, <code>{level.colorToken}</code>
               </small>
             </li>
           ))}

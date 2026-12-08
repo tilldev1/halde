@@ -57,10 +57,16 @@
   --layout-measure: 65ch; /* Max line length of text. */
   --target-min: 2.75rem; /* 44 px, smallest touch target. */
 
+  /* group: texture */
+  --dot-color: color-mix(in srgb, var(--color-ink) 16%, transparent); /* Hole grid dots on plywood. */
+  --dot-size: 1.5px; /* Size of one hole. */
+  --dot-gap: var(--space-6); /* Distance between holes. */
+
   /* group: radius */
   --radius-s: 6px; /* Inputs. */
   --radius-m: 16px; /* Cards. */
   --radius-round: 999px; /* Buttons and chips. */
+  --radius-arch: 999px 999px var(--radius-m) var(--radius-m); /* Photos shaped like an arch. */
 
   /* group: line */
   --line-outline: 2px; /* Ink outline around level colors. */
@@ -71,5 +77,6 @@
   --dur-fast: 150ms; /* Hover and press. */
   --dur-base: 250ms; /* Open and close. */
   --dur-slow: 450ms; /* Section arcs. */
+  --arc-height: var(--space-8); /* How far a section arc reaches into the section above. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* Default easing. */
 }
