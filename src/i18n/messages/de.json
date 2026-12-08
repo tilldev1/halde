@@ -117,5 +117,26 @@
     "emptyFiltered": "An diesem Tag gibt es nur Kurse für Fortgeschrittene.",
     "today": "heute",
     "tablist": "Wochentag wählen"
+  },
+  "priceFinder": {
+    "title": "Welcher Preis passt zu dir?",
+    "frequency": "Wie oft willst du kommen?",
+    "frequencyOptions": {
+      "try": "Erst mal ausprobieren",
+      "sometimes": "Ein paar Mal im Monat",
+      "weekly": "Jede Woche oder öfter"
+    },
+    "shoes": "Hast du eigene Kletterschuhe?",
+    "reduced": "Bekommst du Ermäßigung?",
+    "yes": "Ja",
+    "no": "Nein",
+    "resultLabel": "Unser Vorschlag",
+    "results": {
+      "empty": "Wähl oben, wie oft du kommen willst.",
+      "try": "Die Probestunde für {price}. Schuhe und Einweisung sind dabei.",
+      "sometimes": "Die 10er-Karte für {price}. Ein Besuch kostet dann {perVisit} statt {single}.",
+      "weekly": "Die Monatskarte für {price}, monatlich kündbar. Sie lohnt sich ab dem {visits}. Besuch im Monat.",
+      "shoes": "Dazu kommen {shoes} pro Besuch für Leihschuhe."
+    }
   }
 }

@@ -117,5 +117,26 @@
     "emptyFiltered": "On this day there are only courses for advanced climbers.",
     "today": "today",
     "tablist": "Choose a day"
+  },
+  "priceFinder": {
+    "title": "Which price fits you?",
+    "frequency": "How often do you want to come?",
+    "frequencyOptions": {
+      "try": "Just try it first",
+      "sometimes": "A few times a month",
+      "weekly": "Every week or more"
+    },
+    "shoes": "Do you have your own climbing shoes?",
+    "reduced": "Do you get a reduced price?",
+    "yes": "Yes",
+    "no": "No",
+    "resultLabel": "Our suggestion",
+    "results": {
+      "empty": "Choose above how often you want to come.",
+      "try": "The trial session for {price}. Shoes and introduction are included.",
+      "sometimes": "The 10 visits card for {price}. Each visit then costs {perVisit} instead of {single}.",
+      "weekly": "The monthly pass for {price}, cancel any month. It pays off from visit number {visits} in a month.",
+      "shoes": "Add {shoes} per visit for rental shoes."
+    }
   }
 }

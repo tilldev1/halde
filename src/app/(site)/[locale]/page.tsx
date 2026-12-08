@@ -4,6 +4,7 @@ import { Faq } from "@/components/Faq";
 import { FirstVisit } from "@/components/FirstVisit";
 import { Hero } from "@/components/Hero";
 import { OpeningHours } from "@/components/OpeningHours";
+import { PriceFinder } from "@/components/PriceFinder";
 import { PriceTable } from "@/components/PriceTable";
 import { Quote } from "@/components/Quote";
 import { Schedule } from "@/components/Schedule";
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <CourseList />
       </Section>
       <Section id={sections.prices} title={tPrices("title")} tone="chalk" arc>
+        <PriceFinder />
         <PriceTable labelledBy={`${sections.prices}-title`} />
       </Section>
       <Quote />
