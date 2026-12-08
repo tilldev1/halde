@@ -1,0 +1,86 @@
+/* Global base styles. Values come from tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-plywood);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  hyphens: auto;
+  hyphenate-limit-chars: 12;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+}
+
+p {
+  margin: 0;
+  max-width: var(--layout-measure);
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+a {
+  color: var(--color-petrol);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--line-focus) solid var(--color-petrol);
+  outline-offset: var(--line-focus-offset);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
