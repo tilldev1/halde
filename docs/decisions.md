@@ -89,3 +89,9 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **Errors are text, linked to their field** (`aria-invalid`, `aria-describedby`), collected in a summary that gets focus. The success message gets focus too.
 - **The request page stays static.** The course preselection (`?kurs=`) is read in the browser. Content inside a Suspense boundary would stay hidden for visitors without JavaScript, so the page avoids one.
 - **`npm run typecheck` runs `next typegen` first**, so typed routes (`PageProps<"/[locale]/kurse/[slug]">`) exist before TypeScript checks them.
+
+## Step 7: System page
+
+- **`/system` shows real components with their states**: ButtonLink, LevelTag, Hold sizes and Field (normal, error, optional), rendered from the same code as the site.
+- **New `Field` component** (label, control, error) with a `fieldA11y()` helper for `id`, `aria-invalid` and `aria-describedby`. The request form and `/system` both use it, so a field can only look and behave one way.
+- **`/system` sets the English locale in its own layout** (`setRequestLocale` plus `NextIntlClientProvider`). Its components link into the English site, and this keeps the page static.

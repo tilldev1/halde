@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitRequest, type RequestState } from "@/app/(site)/[locale]/probestunde/actions";
+import { Field, fieldA11y } from "@/components/Field";
 import styles from "./RequestForm.module.scss";
 
 export type SlotOption = { value: string; label: string };
@@ -20,7 +21,7 @@ type Labels = {
   successText: string;
 };
 
-type Field = "name" | "email" | "slot";
+type FieldName = "name" | "email" | "slot";
 
 export function RequestForm({
   locale,
@@ -59,9 +60,8 @@ export function RequestForm({
     );
   }
 
-  const error = (field: Field) => state.errors?.[field];
-  const describedBy = (field: Field) => (error(field) ? `${field}-error` : undefined);
-  const fields: Field[] = ["name", "email", "slot"];
+  const error = (field: FieldName) => state.errors?.[field];
+  const fields: FieldName[] = ["name", "email", "slot"];
 
   return (
     <form action={action} className={styles.form} noValidate>
@@ -82,54 +82,23 @@ export function RequestForm({
         </div>
       )}
 
-      <div className={styles.field}>
-        <label htmlFor="name">{labels.name}</label>
-        <input
-          id="name"
-          name="name"
-          autoComplete="name"
-          required
-          defaultValue={state.values?.name}
-          aria-invalid={Boolean(error("name"))}
-          aria-describedby={describedBy("name")}
-        />
-        {error("name") && (
-          <p id="name-error" className={styles.error}>
-            {error("name")}
-          </p>
-        )}
-      </div>
+      <Field id="name" label={labels.name} error={error("name")}>
+        <input {...fieldA11y("name", error("name"))} name="name" autoComplete="name" required defaultValue={state.values?.name} />
+      </Field>
 
-      <div className={styles.field}>
-        <label htmlFor="email">{labels.email}</label>
+      <Field id="email" label={labels.email} error={error("email")}>
         <input
-          id="email"
+          {...fieldA11y("email", error("email"))}
           name="email"
           type="email"
           autoComplete="email"
           required
           defaultValue={state.values?.email}
-          aria-invalid={Boolean(error("email"))}
-          aria-describedby={describedBy("email")}
         />
-        {error("email") && (
-          <p id="email-error" className={styles.error}>
-            {error("email")}
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className={styles.field}>
-        <label htmlFor="slot">{labels.slot}</label>
-        <select
-          ref={slotRef}
-          id="slot"
-          name="slot"
-          required
-          defaultValue={state.values?.slot ?? ""}
-          aria-invalid={Boolean(error("slot"))}
-          aria-describedby={describedBy("slot")}
-        >
+      <Field id="slot" label={labels.slot} error={error("slot")}>
+        <select ref={slotRef} {...fieldA11y("slot", error("slot"))} name="slot" required defaultValue={state.values?.slot ?? ""}>
           <option value="">{labels.slotPlaceholder}</option>
           {slots.map((slot) => (
             <option key={slot.value} value={slot.value}>
@@ -137,19 +106,11 @@ export function RequestForm({
             </option>
           ))}
         </select>
-        {error("slot") && (
-          <p id="slot-error" className={styles.error}>
-            {error("slot")}
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className={styles.field}>
-        <label htmlFor="message">
-          {labels.message} <span className={styles.optional}>{labels.optional}</span>
-        </label>
+      <Field id="message" label={labels.message} optionalLabel={labels.optional}>
         <textarea id="message" name="message" rows={4} defaultValue={state.values?.message} />
-      </div>
+      </Field>
 
       <button type="submit" className={styles.submit} disabled={pending}>
         {pending ? labels.sending : labels.submit}

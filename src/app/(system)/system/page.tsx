@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import { ButtonLink } from "@/components/ButtonLink";
+import { Field, fieldA11y } from "@/components/Field";
 import { Hold } from "@/components/Hold";
+import { LevelTag } from "@/components/LevelTag";
 import { levels } from "@/content/levels";
 import { getGroup, readTokens, type Token } from "@/lib/tokens";
 import styles from "./system.module.scss";
@@ -29,6 +33,8 @@ function TokenName({ token }: { token: Token }) {
 }
 
 export default function SystemPage() {
+  // Components link into the English site.
+  setRequestLocale("en");
   const groups = readTokens();
   const colors = getGroup(groups, "color");
   const text = getGroup(groups, "text");
@@ -77,6 +83,58 @@ export default function SystemPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+
+      <section className={styles.section} aria-labelledby="components">
+        <h2 id="components">Components with their states</h2>
+        <p>The same components the site uses, rendered here from the same code.</p>
+
+        <div className={styles.demoGrid}>
+          <div className={styles.demo}>
+            <h3>ButtonLink</h3>
+            <div className={styles.row}>
+              <ButtonLink href="/probestunde">Primary</ButtonLink>
+              <ButtonLink href="/#courses" variant="secondary">
+                Secondary
+              </ButtonLink>
+            </div>
+            <small>Hover turns primary to ink and fills secondary. Focus shows the petrol ring. Min height 44 px.</small>
+          </div>
+
+          <div className={styles.demo}>
+            <h3>LevelTag</h3>
+            <div className={styles.row}>
+              {levels.map((level) => (
+                <LevelTag key={level.id} level={level.id} locale="en" />
+              ))}
+            </div>
+            <small>Hold, color and name together. Used on cards, course pages and the schedule.</small>
+          </div>
+
+          <div className={styles.demo}>
+            <h3>Hold sizes</h3>
+            <div className={styles.row}>
+              <Hold level={1} size="s" label="First wall, small" />
+              <Hold level={1} size="m" label="First wall, medium" />
+              <Hold level={1} size="l" label="First wall, large" />
+            </div>
+            <small>s for inline use, m for markers, l for features. Decorative unless it stands alone.</small>
+          </div>
+
+          <div className={styles.demo}>
+            <h3>Field</h3>
+            <Field id="demo-name" label="Your name">
+              <input {...fieldA11y("demo-name")} defaultValue="Mira" />
+            </Field>
+            <Field id="demo-email" label="Your email address" error="Please enter a valid email address.">
+              <input {...fieldA11y("demo-email", "error")} defaultValue="mira@" />
+            </Field>
+            <Field id="demo-message" label="Message" optionalLabel="(optional)">
+              <textarea id="demo-message" rows={2} />
+            </Field>
+          </div>
+        </div>
       </section>
 
       <section className={styles.section} aria-labelledby="type">
