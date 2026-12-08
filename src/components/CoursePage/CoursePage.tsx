@@ -3,10 +3,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ButtonLink";
 import { LevelTag } from "@/components/LevelTag";
 import type { Course } from "@/content/courses";
-import { getCourses } from "@/content/queries";
+import { getCourses, getPrices } from "@/content/queries";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { formatPrice, formatTime, formatWeekday } from "@/lib/format";
+import { coursePrice } from "@/lib/course-price";
+import { formatTime, formatWeekday } from "@/lib/format";
 import { sections } from "@/lib/site";
 import photo from "@/assets/photos/group-at-wall.jpg";
 import styles from "./CoursePage.module.scss";
@@ -15,6 +16,7 @@ export async function CoursePage({ course }: { course: Course }) {
   const locale = toLocale(await getLocale());
   const t = await getTranslations("coursePage");
   const tCourses = await getTranslations("courses");
+  const prices = await getPrices();
   const others = getCourses().filter((item) => item.slug !== course.slug);
 
   return (
@@ -58,7 +60,7 @@ export async function CoursePage({ course }: { course: Course }) {
               <div>
                 <dt>{t("price")}</dt>
                 <dd className={styles.price}>
-                  {"amount" in course.price ? formatPrice(course.price.amount, locale) : tCourses("included")}
+                  {coursePrice(course, prices, locale) ?? tCourses("included")}
                 </dd>
               </div>
             </dl>

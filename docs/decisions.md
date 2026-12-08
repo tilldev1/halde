@@ -102,3 +102,17 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **`browserslist` targets browsers from 2023 on.** Fewer polyfills; every target supports the CSS used here (`color-mix`, `:has` is not used, `text-wrap` degrades gracefully).
 - **Body font uses `display: "optional"`, headline font `swap`.** A late body font would repaint the largest text block; headlines are short and worth the swap.
 - Full results in `docs/qa.md`.
+
+## Step 9: Payload
+
+- **Payload 3 runs inside the same Next.js app** (`src/app/(payload)`: admin at `/admin`, REST API at `/api`). One deployment, one repo.
+- **Only opening hours and prices are editable** (two globals in `src/payload/globals`). That is what a gym changes; courses stay in code. Small on purpose.
+- **Localized fields** for labels and notes, German and English. With `locale: "all"` Payload returns `{ de, en }`, the same shape as `src/content`, so components did not change.
+- **`src/content/queries.ts` decides the source.** With `DATABASE_URL` set it reads Payload, otherwise the files in `src/content`. Local work and the agent's sandbox need no database.
+- **Prices appear once.** The FAQ, the hero facts, the first visit steps and the trial course read the trial and single entry price from the same data (`fillPrices`, `coursePrice`), so an edit in the admin changes every mention.
+- **Seeding on first start** (`onInit` in `payload.config.ts`): empty globals are filled from `src/content`, German first, then English on the same rows.
+- **Edits rebuild the static pages** (`afterChange` hook calls `revalidatePath`). Skipped while seeding, which runs during the build.
+- **Schema changes are versioned migrations** in `src/migrations`, applied on start in production (`prodMigrations`).
+- **`cacheComponents` is off.** Payload does not support Cache Components yet. Pages are still prerendered with `generateStaticParams` and revalidated on edit, the classic Payload and Next.js setup.
+- **Secret:** `PAYLOAD_SECRET` when set, otherwise derived from `DATABASE_URL` (just as secret), so the Vercel and Neon integration needs no extra key.
+- **Tested locally against a Postgres-compatible database (PGlite):** migration runs, globals seed in both languages, changing the trial price to 21 € in the API updates the start page and the course page.

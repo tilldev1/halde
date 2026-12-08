@@ -1,7 +1,10 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Hold } from "@/components/Hold";
+import { getPrices } from "@/content/queries";
+import { toLocale } from "@/i18n/routing";
+import { fillPrices } from "@/lib/course-price";
 import { sections } from "@/lib/site";
 import photo from "@/assets/photos/high-five.jpg";
 import styles from "./Hero.module.scss";
@@ -9,7 +12,9 @@ import styles from "./Hero.module.scss";
 // First screen: where you are, who it is for, what to do next.
 export async function Hero() {
   const t = await getTranslations("hero");
-  const facts = t.raw("facts") as string[];
+  const locale = toLocale(await getLocale());
+  const prices = await getPrices();
+  const facts = (t.raw("facts") as string[]).map((fact) => fillPrices(fact, prices, locale));
   const holds = [1, 2, 3] as const;
 
   return (

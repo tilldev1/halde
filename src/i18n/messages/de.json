@@ -38,7 +38,7 @@
     "cta": "Probestunde buchen",
     "secondary": "Kurse ansehen",
     "facts": [
-      "19 € Probestunde",
+      "{trial} Probestunde",
       "Schuhe inklusive",
       "Keine Erfahrung nötig"
     ],
@@ -49,7 +49,7 @@
     "steps": [
       {
         "title": "Probestunde buchen",
-        "text": "Dienstag oder Donnerstag um 18 Uhr, Samstag oder Sonntag um 11 Uhr. 19 €, Schuhe und Einweisung inklusive."
+        "text": "Dienstag oder Donnerstag um 18 Uhr, Samstag oder Sonntag um 11 Uhr. {trial}, Schuhe und Einweisung inklusive."
       },
       {
         "title": "Bequeme Kleidung einpacken",
@@ -103,7 +103,7 @@
       },
       {
         "q": "Was kostet es nach der Probestunde?",
-        "a": "Ein Einzeleintritt kostet 13 €, ermäßigt 10,50 €. Wenn du öfter kommst, ist die 10er-Karte oder die Monatskarte günstiger."
+        "a": "Ein Einzeleintritt kostet {single}, ermäßigt {singleReduced}. Wenn du öfter kommst, ist die 10er-Karte oder die Monatskarte günstiger."
       },
       {
         "q": "Wer bekommt den ermäßigten Preis?",

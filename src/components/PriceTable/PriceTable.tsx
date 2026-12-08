@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { prices, reducedFor } from "@/content/prices";
+import { reducedFor } from "@/content/prices";
+import { getPrices } from "@/content/queries";
 import { toLocale } from "@/i18n/routing";
 import { formatPrice } from "@/lib/format";
 import styles from "./PriceTable.module.scss";
@@ -10,6 +11,7 @@ type PriceTableProps = { labelledBy: string };
 export async function PriceTable({ labelledBy }: PriceTableProps) {
   const locale = toLocale(await getLocale());
   const t = await getTranslations("prices");
+  const prices = await getPrices();
 
   return (
     <div className={styles.wrap}>

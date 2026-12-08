@@ -13,7 +13,8 @@ export type Course = {
   sessions: number;
   minutes: number;
   maxPeople?: number;
-  price: { amount: number } | { includedWithEntry: true };
+  /** A fixed amount, included with entry, or the same as one of the prices (kept in sync with Payload). */
+  price: { amount: number } | { includedWithEntry: true } | { priceId: "trial" };
   slots: CourseSlot[];
 };
 
@@ -29,7 +30,7 @@ export const courses: Course[] = [
     sessions: 1,
     minutes: 90,
     maxPeople: 8,
-    price: { amount: 19 },
+    price: { priceId: "trial" },
     slots: [
       { day: "tue", time: "18:00" },
       { day: "thu", time: "18:00" },
