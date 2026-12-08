@@ -13,6 +13,20 @@ $breakpoints: (
   }
 }
 
+// Centered content with the page's side padding.
+@mixin container {
+  width: 100%;
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  padding-inline: var(--layout-padding);
+}
+
+// The hole grid of the wall as a dot pattern.
+@mixin hole-grid {
+  background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent calc(var(--dot-size) + 0.5px));
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
 // Hidden on screen, still read by screen readers.
 @mixin visually-hidden {
   position: absolute;

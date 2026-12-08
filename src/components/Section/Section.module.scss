@@ -1,0 +1,51 @@
+@use "mixins" as *;
+
+.section {
+  position: relative;
+  padding-block: var(--space-8);
+  scroll-margin-top: var(--space-6);
+
+  @include from("m") {
+    padding-block: var(--space-9);
+  }
+
+  &[data-tone="plywood"] {
+    background-color: var(--color-plywood);
+  }
+
+  &[data-tone="chalk"] {
+    background-color: var(--color-chalk);
+  }
+
+  &[data-tone="ink"] {
+    background-color: var(--color-ink);
+    color: var(--color-chalk);
+
+    :focus-visible {
+      outline-color: var(--color-chalk);
+    }
+  }
+
+  // The arc: a half ellipse in the section's own color, reaching into the section above.
+  &[data-arc]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--arc-height) * -1 + 1px);
+    height: var(--arc-height);
+    background-color: inherit;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+}
+
+.inner {
+  @include container;
+  display: grid;
+  gap: var(--space-7);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--layout-measure);
+}

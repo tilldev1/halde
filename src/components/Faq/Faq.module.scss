@@ -1,0 +1,50 @@
+.list {
+  display: grid;
+  max-width: var(--layout-measure);
+  border-top: var(--line-outline) solid var(--color-ink);
+}
+
+.item {
+  border-bottom: var(--line-outline) solid var(--color-ink);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--target-min);
+  padding-block: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-h3);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // A plus that turns into a minus. Pure CSS, from the same line token as everything else.
+  &::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--space-7);
+    height: var(--space-7);
+    border: var(--line-outline) solid var(--color-ink);
+    border-radius: var(--radius-round);
+  }
+
+  [open] > &::after {
+    content: "\2212";
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+}
+
+.answer {
+  padding-bottom: var(--space-5);
+}

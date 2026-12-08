@@ -48,7 +48,9 @@ export async function Footer() {
         </nav>
 
         <p className={styles.fiction}>
-          <small>{t("fiction")}</small>
+          <small>
+            {t("fiction")} {t("photos")}
+          </small>
         </p>
       </div>
     </footer>

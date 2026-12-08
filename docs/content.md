@@ -30,3 +30,8 @@ Agents use only what is listed here.
 
 ## Photos
 - Unsplash, credited by name in the footer and README. Files in `portfolio/arbeiten/konzepte-fotos/halde`.
+
+## Added in step 3 (invented, for review)
+- Coach quote by "Mira, Coach in der Halde": "Fast alle haben am Anfang Respekt vor dem Fallen. Deshalb üben wir das zuerst, ganz unten auf der Matte."
+- Course summaries for the four courses (see `src/content/courses.ts`).
+- Transit: U Leopoldplatz is served by U6 and U9 (real).

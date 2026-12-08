@@ -29,10 +29,85 @@
     "projectLabel": "Über dieses Projekt",
     "code": "Code auf GitHub",
     "system": "Design System",
-    "designer": "GoodDesign"
+    "designer": "GoodDesign",
+    "photos": "Fotos: Beta Boulders, Nathan Cima, Declan Sun und Iori Ikeda auf Unsplash."
   },
-  "home": {
-    "title": "Bouldern im Wedding, auch zum ersten Mal",
-    "intro": "Hier entsteht die Website der Halde. Als Nächstes kommt die Startseite mit deinem ersten Besuch in drei Schritten."
+  "hero": {
+    "title": "Erste Wand? Perfekt.",
+    "lead": "Bouldern im Wedding, auch wenn du noch nie an einer Wand standst. In der Probestunde zeigt dir ein Coach alles, Schuhe sind dabei.",
+    "cta": "Probestunde buchen",
+    "secondary": "Kurse ansehen",
+    "facts": [
+      "19 € Probestunde",
+      "Schuhe inklusive",
+      "Keine Erfahrung nötig"
+    ],
+    "photoAlt": "Zwei Menschen klatschen sich in einer Boulderhalle ab, daneben sitzen andere und lachen."
+  },
+  "firstVisit": {
+    "title": "Dein erster Besuch in drei Schritten",
+    "steps": [
+      {
+        "title": "Probestunde buchen",
+        "text": "Dienstag oder Donnerstag um 18 Uhr, Samstag oder Sonntag um 11 Uhr. 19 €, Schuhe und Einweisung inklusive."
+      },
+      {
+        "title": "Bequeme Kleidung einpacken",
+        "text": "Sportsachen, in denen du dich gut bewegen kannst. Kletterschuhe leihst du bei uns."
+      },
+      {
+        "title": "Mit dem Coach an die Wand",
+        "text": "90 Minuten, höchstens 8 Leute. Du lernst die Matten kennen, wie du sicher fällst und deine ersten Routen."
+      }
+    ],
+    "photoAlt": "Eine kleine Gruppe steht vor einer bunten Boulderwand und unterhält sich."
+  },
+  "courses": {
+    "title": "Kurse für jedes Level",
+    "intro": "Die Farbe einer Route sagt, wie schwer sie ist. Unsere Kurse folgen denselben Farben.",
+    "sessions": "{count, plural, one {# Termin} other {# Termine}} à {minutes} Minuten",
+    "maxPeople": "höchstens {count} Leute",
+    "included": "im Eintritt enthalten",
+    "when": "Wann"
+  },
+  "prices": {
+    "title": "Preise ohne Kleingedrucktes",
+    "item": "Angebot",
+    "regular": "Preis",
+    "reduced": "Ermäßigt"
+  },
+  "quote": {
+    "title": "Eine Stimme aus der Halle",
+    "photoAlt": "Hände reiben sich Kreide ein, der Staub wirbelt in der Luft."
+  },
+  "hours": {
+    "title": "Offen bis 23 Uhr, am Wochenende bis 22 Uhr",
+    "cafe": "Im Café sitzt du direkt an der Wand. Es gibt Schließfächer und Leihschuhe in jeder Größe.",
+    "photoAlt": "Eine Holzbank vor einem Fenster, durch das man auf die bunte Boulderwand sieht.",
+    "time": "{from} bis {to} Uhr"
+  },
+  "visit": {
+    "title": "So findest du uns"
+  },
+  "faq": {
+    "title": "Fragen vor dem ersten Mal",
+    "items": [
+      {
+        "q": "Brauche ich Erfahrung oder viel Kraft?",
+        "a": "Nein. Die Probestunde ist für Menschen ohne Erfahrung. Auf den gelben Routen geht es vor allem um Technik und Mut."
+      },
+      {
+        "q": "Kann ich allein kommen?",
+        "a": "Ja. In der Probestunde sind höchstens 8 Leute. Mittwochs um 19 Uhr gibt es außerdem den offenen Treff für Einsteiger:innen."
+      },
+      {
+        "q": "Was kostet es nach der Probestunde?",
+        "a": "Ein Einzeleintritt kostet 13 €, ermäßigt 10,50 €. Wenn du öfter kommst, ist die 10er-Karte oder die Monatskarte günstiger."
+      },
+      {
+        "q": "Wer bekommt den ermäßigten Preis?",
+        "a": "Studierende, Azubis und Menschen im Freiwilligendienst."
+      }
+    ]
   }
 }

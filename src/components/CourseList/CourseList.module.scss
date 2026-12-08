@@ -1,0 +1,52 @@
+@use "mixins" as *;
+
+.list {
+  display: grid;
+  gap: var(--layout-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from("s") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+  padding: var(--space-6);
+  background: var(--color-chalk);
+  border: var(--line-outline) solid var(--color-ink);
+  border-radius: var(--radius-m);
+  // A band in the route color along the top. The level tag names it.
+  box-shadow: inset 0 var(--space-2) 0 var(--level-color);
+}
+
+.card[data-level="1"] {
+  --level-color: var(--color-level-1);
+}
+
+.card[data-level="2"] {
+  --level-color: var(--color-level-2);
+}
+
+.card[data-level="3"] {
+  --level-color: var(--color-level-3);
+}
+
+.when {
+  font-weight: 700;
+}
+
+.meta {
+  color: var(--color-ink-muted);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 800;
+}
