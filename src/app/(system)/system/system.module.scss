@@ -171,3 +171,28 @@
     overflow-x: auto;
   }
 }
+
+.demoGrid {
+  display: grid;
+  gap: var(--layout-gutter);
+
+  @include from("m") {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.demo {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-6);
+  background: var(--color-chalk);
+  border-radius: var(--radius-m);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
