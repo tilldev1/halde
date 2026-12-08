@@ -1,0 +1,24 @@
+@use "sass:map";
+
+// Breakpoints, mobile first. Same values as in AGENTS.md.
+$breakpoints: (
+  "s": 40rem,
+  "m": 60rem,
+  "l": 80rem,
+);
+
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Hidden on screen, still read by screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

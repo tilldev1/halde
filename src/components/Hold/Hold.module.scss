@@ -1,0 +1,42 @@
+.hold {
+  flex: none;
+}
+
+.s {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.m {
+  width: var(--space-8);
+  height: var(--space-8);
+}
+
+.l {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+.shape {
+  stroke: var(--color-ink);
+  stroke-width: var(--line-outline);
+  stroke-linejoin: round;
+}
+
+.bolt {
+  fill: var(--color-chalk);
+  stroke: var(--color-ink);
+  stroke-width: var(--line-outline);
+}
+
+.hold[data-level="1"] .shape {
+  fill: var(--color-level-1);
+}
+
+.hold[data-level="2"] .shape {
+  fill: var(--color-level-2);
+}
+
+.hold[data-level="3"] .shape {
+  fill: var(--color-level-3);
+}

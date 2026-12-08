@@ -1,0 +1,75 @@
+/*
+  Design tokens for Halde. The only place for raw values.
+  Each "group:" comment starts a section that /system renders.
+  A comment after a token is its description on /system.
+*/
+
+:root {
+  /* group: color */
+  --color-plywood: #ede1cb; /* Page background. The wall. */
+  --color-chalk: #faf7f1; /* Cards, forms, surfaces. */
+  --color-ink: #1b1a17; /* Text. 13.5:1 on plywood, 16.3:1 on chalk. */
+  --color-ink-muted: #5e574c; /* Secondary text. 5.5:1 on plywood, 6.7:1 on chalk. */
+  --color-petrol: #0b5560; /* Buttons, links, focus. Chalk on petrol 7.9:1. */
+  --color-level-1: #f7c21b; /* Yellow route: first wall. Fill only, ink on it 10.5:1. */
+  --color-level-2: #f26a1b; /* Orange route: technique. Fill only, ink on it 5.7:1. */
+  --color-level-3: #f27bb0; /* Pink route: next level. Fill only, ink on it 6.8:1. */
+
+  /* group: font */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif; /* Bricolage Grotesque. Headlines, prices, numbers. */
+  --font-text: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif; /* Atkinson Hyperlegible Next. Everything else. */
+
+  /* group: text */
+  --text-display: clamp(3rem, 2rem + 5vw, 6.5rem); /* Hero headline. */
+  --text-h1: clamp(2.25rem, 1.6rem + 3vw, 4rem); /* Page headline. */
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); /* Section headline. */
+  --text-h3: 1.375rem; /* Card and step headline. */
+  --text-body: 1.125rem; /* Body text, 18 px. Never smaller. */
+  --text-small: 0.9375rem; /* Notes and credits, 15 px. The smallest size. */
+
+  /* group: leading */
+  --leading-display: 0.95; /* Display from 40rem. Mobile uses 1. */
+  --leading-h1: 1;
+  --leading-h2: 1.05;
+  --leading-h3: 1.2;
+  --leading-body: 1.55;
+  --leading-small: 1.45;
+
+  /* group: tracking */
+  --tracking-tight: -0.02em; /* Display and headlines. */
+
+  /* group: space */
+  --space-1: 0.25rem; /* 4 px, one hole of the wall grid. */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.5rem; /* 24 px, grid gutter. */
+  --space-6: 2rem; /* 32 px */
+  --space-7: 3rem; /* 48 px */
+  --space-8: 4rem; /* 64 px, section padding on mobile. */
+  --space-9: 6rem; /* 96 px, section padding from 60rem. */
+  --space-10: 8rem; /* 128 px */
+
+  /* group: layout */
+  --layout-max: 80rem; /* Max content width. */
+  --layout-padding: clamp(1rem, 4vw, 3rem); /* Side padding of the page. */
+  --layout-gutter: var(--space-5); /* Gap between grid columns. */
+  --layout-measure: 65ch; /* Max line length of text. */
+  --target-min: 2.75rem; /* 44 px, smallest touch target. */
+
+  /* group: radius */
+  --radius-s: 6px; /* Inputs. */
+  --radius-m: 16px; /* Cards. */
+  --radius-round: 999px; /* Buttons and chips. */
+
+  /* group: line */
+  --line-outline: 2px; /* Ink outline around level colors. */
+  --line-focus: 3px; /* Focus ring width. */
+  --line-focus-offset: 3px; /* Gap between element and focus ring. */
+
+  /* group: motion */
+  --dur-fast: 150ms; /* Hover and press. */
+  --dur-base: 250ms; /* Open and close. */
+  --dur-slow: 450ms; /* Section arcs. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* Default easing. */
+}
