@@ -33,3 +33,20 @@ One line for the decision, one line for the reason. Newest at the bottom.
   Shape, color and name always appear together, so color never carries meaning alone.
 - **No build access to Google Fonts?** Build with `next build --webpack` and `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` pointing to local font files.
   The agent's sandbox has no route to Google; Vercel builds normally.
+
+## Step 2: Frame
+
+- **next-intl for German and English**, routes `/de` and `/en`, German as default.
+  Widely used with the App Router, typed message keys, and both languages are prerendered as static pages.
+- **`src/proxy.ts` picks the language for `/`** from the browser and a cookie.
+  Next.js 16 calls middleware "proxy"; next-intl's middleware plugs in there.
+- **Two root layouts with route groups:** `(site)/[locale]` for the site, `(system)` for `/system`.
+  `/system` stays English and outside the language routes, as agreed.
+- **The mobile menu is a native `<details>` element.**
+  It opens with keyboard and touch and works without JavaScript. The only client component so far is the language switch, which needs the current path.
+- **The header shows the navigation twice in the markup** (row on wide screens, disclosure on small ones). One copy is always `display: none`, so screen readers find exactly one.
+- **The navigation links to anchors on the start page** (`/#first-visit` and so on). The sections arrive in step 3. The trial session button points to the first visit section until the request page exists in step 6.
+- **Legal links point to gooddesignco.de.** Halde is a portfolio project by Till Gutsdorf, so his imprint applies.
+- **SCSS can `@use "mixins"` from anywhere** (`sassOptions.loadPaths` in `next.config.ts`).
+  No fragile relative paths like `../../styles`.
+- **Known warning:** Next.js has no fallback metrics for Atkinson Hyperlegible Next yet. We measure layout shift from fonts in the QA step and switch to `display: "optional"` if needed.

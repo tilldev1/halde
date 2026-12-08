@@ -1,0 +1,11 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-ink);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--color-petrol);
+  }
+}

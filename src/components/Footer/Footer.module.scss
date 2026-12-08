@@ -1,0 +1,61 @@
+@use "mixins" as *;
+
+.footer {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+
+  a {
+    color: var(--color-chalk);
+  }
+
+  // The shared NavList uses ink text. On the dark footer it turns chalk.
+  :global(a) {
+    color: var(--color-chalk);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-chalk);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--layout-padding);
+
+  @include from("m") {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding-block: var(--space-9);
+  }
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-h2);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+}
+
+.fiction {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-ink-muted);
+}

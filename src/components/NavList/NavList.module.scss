@@ -1,0 +1,29 @@
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  gap: var(--space-5);
+}
+
+.column {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-petrol);
+    text-decoration: underline;
+  }
+}
