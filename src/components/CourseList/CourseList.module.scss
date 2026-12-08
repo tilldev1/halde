@@ -37,6 +37,15 @@
   --level-color: var(--color-level-3);
 }
 
+.titleLink {
+  color: var(--color-ink);
+  text-decoration-thickness: var(--line-outline);
+
+  &:hover {
+    color: var(--color-petrol);
+  }
+}
+
 .when {
   font-weight: 700;
 }

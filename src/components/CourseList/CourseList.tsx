@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { LevelTag } from "@/components/LevelTag";
-import { courses } from "@/content/courses";
+import { getCourses } from "@/content/queries";
+import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { formatPrice, formatTime, formatWeekday } from "@/lib/format";
 import styles from "./CourseList.module.scss";
@@ -12,10 +13,14 @@ export async function CourseList() {
 
   return (
     <ul className={styles.list}>
-      {courses.map((course) => (
+      {getCourses().map((course) => (
         <li key={course.slug} className={styles.card} data-level={course.level}>
           <LevelTag level={course.level} locale={locale} />
-          <h3>{course.title[locale]}</h3>
+          <h3>
+            <Link href={`/kurse/${course.slug}`} className={styles.titleLink}>
+              {course.title[locale]}
+            </Link>
+          </h3>
           <p>{course.summary[locale]}</p>
           <p className={styles.when}>
             {course.slots

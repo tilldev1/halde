@@ -3,13 +3,12 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { NavList } from "@/components/NavList";
 import { Link } from "@/i18n/navigation";
-import { sections } from "@/lib/site";
 import styles from "./Header.module.scss";
 
 export async function Header() {
   const t = await getTranslations("header");
   const cta = (
-    <ButtonLink href={`/#${sections.firstVisit}`} className={styles.cta}>
+    <ButtonLink href="/probestunde" className={styles.cta}>
       {t("cta")}
     </ButtonLink>
   );

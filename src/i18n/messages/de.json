@@ -68,7 +68,8 @@
     "sessions": "{count, plural, one {# Termin} other {# Termine}} à {minutes} Minuten",
     "maxPeople": "höchstens {count} Leute",
     "included": "im Eintritt enthalten",
-    "when": "Wann"
+    "when": "Wann",
+    "more": "Mehr zum Kurs"
   },
   "prices": {
     "title": "Preise ohne Kleingedrucktes",
@@ -137,6 +138,37 @@
       "sometimes": "Die 10er-Karte für {price}. Ein Besuch kostet dann {perVisit} statt {single}.",
       "weekly": "Die Monatskarte für {price}, monatlich kündbar. Sie lohnt sich ab dem {visits}. Besuch im Monat.",
       "shoes": "Dazu kommen {shoes} pro Besuch für Leihschuhe."
+    }
+  },
+  "coursePage": {
+    "back": "Alle Kurse",
+    "when": "Termine",
+    "length": "Dauer",
+    "group": "Gruppe",
+    "price": "Preis",
+    "request": "Platz anfragen",
+    "photoAlt": "Eine kleine Gruppe steht vor einer bunten Boulderwand und unterhält sich.",
+    "others": "Weitere Kurse"
+  },
+  "request": {
+    "title": "Probestunde und Kurse anfragen",
+    "intro": "Such dir einen Termin aus. Wir melden uns mit einer Bestätigung per E-Mail.",
+    "demo": "Halde gibt es nicht. Dieses Formular ist eine Demo: Es prüft deine Eingaben, sendet und speichert aber nichts.",
+    "name": "Dein Name",
+    "email": "Deine E-Mail-Adresse",
+    "slot": "Kurs und Termin",
+    "slotPlaceholder": "Bitte wählen",
+    "message": "Nachricht",
+    "optional": "(freiwillig)",
+    "submit": "Anfrage senden",
+    "sending": "Wird geprüft",
+    "errorSummary": "Bitte prüf diese Angaben:",
+    "successTitle": "Danke, das hat geklappt.",
+    "successText": "In einer echten Halle würdest du jetzt eine Bestätigung per E-Mail bekommen. Hier wurde nichts gesendet und nichts gespeichert.",
+    "errors": {
+      "name": "Bitte gib deinen Namen ein.",
+      "email": "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.",
+      "slot": "Bitte wähl einen Kurs und Termin."
     }
   }
 }

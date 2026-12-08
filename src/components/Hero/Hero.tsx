@@ -19,7 +19,7 @@ export async function Hero() {
           <h1 className={styles.title}>{t("title")}</h1>
           <p className={styles.lead}>{t("lead")}</p>
           <div className={styles.actions}>
-            <ButtonLink href={`/#${sections.firstVisit}`}>{t("cta")}</ButtonLink>
+            <ButtonLink href="/probestunde">{t("cta")}</ButtonLink>
             <ButtonLink href={`/#${sections.courses}`} variant="secondary">
               {t("secondary")}
             </ButtonLink>
