@@ -78,3 +78,14 @@ One line for the decision, one line for the reason. Newest at the bottom.
 - **The result is an `<output>` with `aria-live="polite"`**, so screen readers hear the new suggestion.
 - **Prices are formatted on the server** and passed as text. The client needs no number formatting rules.
 - **Without JavaScript the finder does not render**; the full price table below it covers everything.
+
+## Step 6: Course pages and request form
+
+- **One page per course** at `/[locale]/kurse/[slug]`, prerendered for both languages (`generateStaticParams`).
+  Slugs and the path segment are German in both languages. Localized paths are possible with next-intl later, but not worth the extra config for four pages.
+- **Components read courses only through `src/content/queries.ts`** (`getCourses`, `getCourse`). Payload can replace the inside of these functions without touching a component.
+- **The request form is a Server Action with `useActionState`.** It validates on the server and works without JavaScript; with JavaScript it does the same without a page reload.
+- **It is a demo: nothing is sent or stored.** The page says so above the form. A real version would send an email; storing personal data in a portfolio project is not worth the privacy risk.
+- **Errors are text, linked to their field** (`aria-invalid`, `aria-describedby`), collected in a summary that gets focus. The success message gets focus too.
+- **The request page stays static.** The course preselection (`?kurs=`) is read in the browser. Content inside a Suspense boundary would stay hidden for visitors without JavaScript, so the page avoids one.
+- **`npm run typecheck` runs `next typegen` first**, so typed routes (`PageProps<"/[locale]/kurse/[slug]">`) exist before TypeScript checks them.

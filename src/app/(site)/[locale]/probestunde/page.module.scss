@@ -1,0 +1,25 @@
+@use "mixins" as *;
+
+.page {
+  @include hole-grid;
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.inner {
+  @include container;
+  display: grid;
+  gap: var(--space-7);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--layout-measure);
+}
+
+.demo {
+  padding: var(--space-4) var(--space-5);
+  border: var(--line-outline) dashed var(--color-ink);
+  border-radius: var(--radius-s);
+  background: var(--color-chalk);
+}

@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsc --noEmit && eslint && next build",
-    "typecheck": "tsc --noEmit"
+    "check": "next typegen && tsc --noEmit && eslint && next build",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "16.5.1",

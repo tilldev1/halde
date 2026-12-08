@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { courses } from "@/content/courses";
+import { getCourses } from "@/content/queries";
 import { getLevel } from "@/content/levels";
 import { toLocale } from "@/i18n/routing";
 import { formatTime, formatWeekday, weekdays } from "@/lib/format";
@@ -14,7 +14,7 @@ export async function Schedule() {
     id: day,
     label: formatWeekday(day, locale),
     short: formatWeekday(day, locale, "short"),
-    entries: courses
+    entries: getCourses()
       .flatMap((course) =>
         course.slots
           .filter((slot) => slot.day === day)
