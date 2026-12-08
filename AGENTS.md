@@ -14,7 +14,7 @@ Scope:
 - Trial session request (form)
 - `/system`: the design system, rendered from the same tokens and components as the site
 - German and English, German is the default
-- Content editable in Payload (last step only)
+- Opening hours and prices editable in Payload
 
 Out of scope: accounts, payments, real bookings, a blog, anything not listed above.
 
@@ -27,7 +27,8 @@ Out of scope: accounts, payments, real bookings, a blog, anything not listed abo
 - Fonts: `next/font/google`, self-hosted at build time. No requests to Google at runtime.
 - Images: `next/image` with explicit `sizes`
 - Motion: CSS first. The `motion` package only if CSS cannot do it, and only after asking.
-- CMS (last step): Payload 3 inside the same Next.js app, Postgres on Neon, localized fields
+- CMS: Payload 3 inside the same Next.js app, Postgres on Neon, localized fields. Only opening hours and prices are editable. Components read content through `src/content/queries.ts`, never from Payload directly.
+- `cacheComponents` is off until Payload supports it. Pages are prerendered and revalidated on edit.
 - Hosting: Vercel. Every pull request gets a preview URL.
 - No new dependency without asking. If one is approved, explain in the PR why it is needed.
 

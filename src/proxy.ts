@@ -6,5 +6,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Everything except files, Next.js internals, the Payload admin and API, and the English-only /system page.
-  matcher: ["/((?!api|admin|_next|_vercel|system|.*\\..*).*)"],
+  matcher: ["/((?!api|admin|_next|_vercel|system|sitemap.xml|robots.txt|.*\\..*).*)"],
 };

@@ -1,5 +1,7 @@
 # Plan
 
+Status 8 Dec 2026: steps 0 to 10 are built and merged. Open: the Neon database on Vercel and the first admin user (both need Till, see step 9).
+
 Small steps. Each step is one branch, one pull request and one preview URL.
 Till reviews and merges. The agent builds and tests.
 
