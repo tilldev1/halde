@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { OpeningHours } from "@/components/OpeningHours";
 import { PriceTable } from "@/components/PriceTable";
 import { Quote } from "@/components/Quote";
+import { Schedule } from "@/components/Schedule";
 import { Section } from "@/components/Section";
 import { Visit } from "@/components/Visit";
 import { toLocale } from "@/i18n/routing";
@@ -22,6 +23,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero />
       <FirstVisit />
       <Section id={sections.courses} title={tCourses("title")} intro={tCourses("intro")}>
+        <Schedule />
         <CourseList />
       </Section>
       <Section id={sections.prices} title={tPrices("title")} tone="chalk" arc>

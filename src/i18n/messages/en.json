@@ -109,5 +109,13 @@
         "a": "Students, trainees and people in voluntary service."
       }
     ]
+  },
+  "schedule": {
+    "title": "Weekly schedule",
+    "filter": "Beginners only",
+    "empty": "No course on this day. The gym is open anyway.",
+    "emptyFiltered": "On this day there are only courses for advanced climbers.",
+    "today": "today",
+    "tablist": "Choose a day"
   }
 }

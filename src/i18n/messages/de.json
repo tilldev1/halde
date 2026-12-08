@@ -109,5 +109,13 @@
         "a": "Studierende, Azubis und Menschen im Freiwilligendienst."
       }
     ]
+  },
+  "schedule": {
+    "title": "Wochenplan",
+    "filter": "Nur für Einsteiger:innen",
+    "empty": "An diesem Tag gibt es keinen Kurs. Die Halle ist trotzdem offen.",
+    "emptyFiltered": "An diesem Tag gibt es nur Kurse für Fortgeschrittene.",
+    "today": "heute",
+    "tablist": "Wochentag wählen"
   }
 }
