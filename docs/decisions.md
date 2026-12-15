@@ -121,3 +121,8 @@ One line for the decision, one line for the reason. Newest at the bottom.
 
 - **The site is indexable now:** `robots.ts`, `sitemap.ts` with both languages as alternates, an Open Graph image per language. `/system`, `/admin` and `/api` stay out of the index.
 - **README, website text and plan updated** to the finished state.
+
+## Fix: schedule day tabs on phones
+
+- **Below 40rem the seven day tabs sit in two rows (four and three).** In one row "heute" and the English short names like "Wed" were cut off at 390 px.
+- **The QA check now also looks for text that overflows its button,** not only for horizontal scrolling of the page. That check missed this bug.

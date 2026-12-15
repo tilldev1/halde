@@ -38,8 +38,13 @@
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  // Two rows on phones, so short day names and "today" fit at 320 px.
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-1);
+
+  @include from("s") {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
 }
 
 .tab {
